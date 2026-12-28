@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c8596"/>
+      <stop offset="1" stop-color="#535b6b"/>
+    </linearGradient>
+  </defs>
+  <!-- Muted desaturated slate badge with crisp high-contrast pause bars for paused tray state -->
+  <rect x="0" y="0" width="256" height="256" rx="54" fill="url(#bg)"/>
+  <rect x="66" y="58" width="44" height="140" rx="16" fill="#ffffff"/>
+  <rect x="146" y="58" width="44" height="140" rx="16" fill="#ffffff"/>
+</svg>

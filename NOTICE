@@ -1,0 +1,6 @@
+Lite Clip
+Copyright (c) 2026 Lite Clip Contributors
+
+Built with Go, MyGo (github.com/egoist/mygo), lite-kit (github.com/11ximi/lite-kit),
+and lite-ui (github.com/11ximi/lite-ui). See THIRD_PARTY_NOTICES.txt for dependency
+license details.
