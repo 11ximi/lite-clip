@@ -2,6 +2,14 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.4] - 2026-12-29
+
+### Fixed
+- 修复在 Tern（`tern.exe` / `StencilWindow`）终端及 pi / Claude 等 agent 对话中无法自动粘贴的问题：Tern 在 Windows 上用 `Shift+Insert`（或 `Ctrl+Shift+V`）粘贴，`Ctrl+V` 会交给内部程序（Claude Code 用它粘贴图片）。现在检测到 Tern 时改发 `Shift+Insert`。
+
+### Notes
+- 本地 `make check` 通过，`TestPasteChordForTerminals` 覆盖 Tern；Windows 真机粘贴需升级后确认。
+
 ## [0.1.3] - 2026-12-29
 
 ### Fixed
