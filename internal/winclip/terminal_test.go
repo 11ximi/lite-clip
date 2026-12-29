@@ -16,6 +16,8 @@ func TestPasteChordForTerminals(t *testing.T) {
 		{"alacritty.exe", "Alacritty", pasteShiftInsert},
 		{"wezterm-gui.exe", "org.wezfurlong.wezterm", pasteShiftInsert},
 		{"putty.exe", "PuTTY", pasteShiftInsert},
+		{"tern.exe", "StencilWindow", pasteShiftInsert},
+		{"", "StencilWindow", pasteShiftInsert},
 		{"Code.exe", "Chrome_WidgetWin_1", pasteCtrlV},
 		{"chrome.exe", "Chrome_WidgetWin_1", pasteCtrlV},
 		{"", "", pasteCtrlV},

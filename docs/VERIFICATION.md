@@ -18,7 +18,7 @@
 
 ## 终端自适应粘贴与防误触选中（0.1.3）
 
-- 终端粘贴：`winclip.pasteChordFor` 按目标进程/窗口类选择按键序列——Windows Terminal（含 WSL）用 `Ctrl+Shift+V`，旧控制台（`ConsoleWindowClass`）、cmd/PowerShell/wsl、mintty（Git Bash）、Alacritty、WezTerm、PuTTY、kitty 等用 `Shift+Insert`，普通应用仍用 `Ctrl+V`；`winclip/terminal_test.go` 覆盖映射；`internal/winclip/winclip_windows.go` 合成对应按键事件。
+- 终端粘贴：`winclip.pasteChordFor` 按目标进程/窗口类选择按键序列——Windows Terminal（含 WSL）用 `Ctrl+Shift+V`，Tern（`tern.exe` / `StencilWindow`，含其终端与 agent 对话）、旧控制台（`ConsoleWindowClass`）、cmd/PowerShell/wsl、mintty（Git Bash）、Alacritty、WezTerm、PuTTY、kitty 等用 `Shift+Insert`，普通应用仍用 `Ctrl+V`；`winclip/terminal_test.go` 覆盖映射；`internal/winclip/winclip_windows.go` 合成对应按键事件。
 - 防误触选中：`clip.IsBorderNoise` 识别仅由边框/分隔线字符组成且存在重复（如 `-----`、`=====`、`---------`、`┌───┐`、`|---|---|`）的文本；命中时不写入历史并调用 `App.RestorePreviousClipboard` 恢复上一份剪贴板条目（文本/HTML/图片/文件列表），可通过「隐私防护 → 忽略边框/分隔线选中」开关关闭。
 - 本地验证：`make check`（含 `go mod verify`、`go vet`、`go tool mygo vet .`、全量测试与六平台交叉编译）与 `CGO_ENABLED=1 go test -race -count=1 ./...` 通过；新增 `TestIsBorderNoise`、`TestPasteChordForTerminals`、`TestBorderNoiseRestoresPreviousClipboard`、`TestBorderNoiseWithoutHistoryIsSkipped`。
 - 未验证：新增设置行在 Windows 设置窗口实机视觉、Windows Terminal/旧控制台/Git Bash 等终端的真实粘贴焦点时序与恢复剪贴板在多格式应用间的实机表现，仍需 Windows 真机确认。
