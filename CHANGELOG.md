@@ -2,6 +2,18 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.3] - 2026-12-29
+
+### Fixed
+- 终端自动粘贴按目标窗口自适应按键：Windows Terminal（含 WSL）使用 `Ctrl+Shift+V`，旧控制台、cmd/PowerShell/wsl、Git Bash（mintty）、WezTerm、Alacritty、PuTTY、kitty 等使用 `Shift+Insert`，普通应用保持 `Ctrl+V`，解决在终端里按回车后无法粘贴的问题。
+- 防手滑选中：仅由边框/分隔线字符组成的选中复制（如 `-----`、`─────`、`|---|`、`┌───┐`）不再写入历史，并自动将上一份剪贴板内容（文本 / HTML / 图片 / 文件列表）恢复到系统剪贴板，避免误拖边框覆盖刚复制的文字。
+
+### Added
+- 隐私防护新增「忽略边框/分隔线选中」开关（`ignoreSelectionNoise`，默认开启），可关闭该保护。
+
+### Notes
+- 本地 `make check`、`-race` 全量测试通过；新增 `TestPasteChordForTerminals`、`TestIsBorderNoise`、`TestBorderNoiseRestoresPreviousClipboard` 等测试。各终端真实粘贴与恢复剪贴板时序仍待 Windows 真机验证。
+
 ## [0.1.2] - 2026-12-29
 
 ### Added
