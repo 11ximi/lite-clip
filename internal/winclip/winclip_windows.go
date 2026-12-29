@@ -46,6 +46,7 @@ const (
 	vkLShift        = 0xA0
 	vkRShift        = 0xA1
 	vkV             = 0x56
+	vkInsert        = 0x2D
 	processQueryLim = 0x1000
 )
 
@@ -209,12 +210,7 @@ func RestoreAndPaste(targetHWND uintptr) PasteResult {
 			inputs = append(inputs, keyInput(mod, keyeventfKeyUp))
 		}
 	}
-	inputs = append(inputs,
-		keyInput(vkControl, 0),
-		keyInput(vkV, 0),
-		keyInput(vkV, keyeventfKeyUp),
-		keyInput(vkControl, keyeventfKeyUp),
-	)
+	inputs = append(inputs, pasteChordInputs(pasteChordFor(pasteTargetInfo(targetHWND)))...)
 
 	sent, _, _ := procSendInput.Call(
 		uintptr(len(inputs)),
@@ -225,6 +221,48 @@ func RestoreAndPaste(targetHWND uintptr) PasteResult {
 		return PasteElevated
 	}
 	return PasteOK
+}
+
+// pasteTargetInfo returns the process basename and window class of the target
+// window, used to choose a terminal-compatible paste chord.
+func pasteTargetInfo(hwnd uintptr) (process, class string) {
+	if hwnd == 0 {
+		return "", ""
+	}
+	class = windowClassName(hwnd)
+	var pid uint32
+	if _, _, _ = procGetWindowThreadProcessId.Call(hwnd, uintptr(unsafe.Pointer(&pid))); pid != 0 {
+		process = processBaseName(pid)
+	}
+	return process, class
+}
+
+func pasteChordInputs(chord pasteChord) []inputStruct {
+	switch chord {
+	case pasteCtrlShiftV:
+		return []inputStruct{
+			keyInput(vkControl, 0),
+			keyInput(vkShift, 0),
+			keyInput(vkV, 0),
+			keyInput(vkV, keyeventfKeyUp),
+			keyInput(vkShift, keyeventfKeyUp),
+			keyInput(vkControl, keyeventfKeyUp),
+		}
+	case pasteShiftInsert:
+		return []inputStruct{
+			keyInput(vkShift, 0),
+			keyInput(vkInsert, 0),
+			keyInput(vkInsert, keyeventfKeyUp),
+			keyInput(vkShift, keyeventfKeyUp),
+		}
+	default:
+		return []inputStruct{
+			keyInput(vkControl, 0),
+			keyInput(vkV, 0),
+			keyInput(vkV, keyeventfKeyUp),
+			keyInput(vkControl, keyeventfKeyUp),
+		}
+	}
 }
 
 func isKeyDown(vk uint16) bool {
