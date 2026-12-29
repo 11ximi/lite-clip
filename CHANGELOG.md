@@ -2,6 +2,14 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.7] - 2026-12-29
+
+### Fixed
+- 修复浮动面板四角出现粗亮边/双层圆角的问题：Windows 11 将窗口圆角裁切为 8 DIP，而面板根节点原先固定按 16 DIP 画圆角与描边，两者不一致时圆角外侧会露出系统材质形成亮弧。现在根节点半径读取 `Window.CornerRadius()`（Windows 11 为 8、macOS 为配置值、Windows 10/Linux 回退 16），与系统窗口轮廓同心对齐。
+
+### Notes
+- 本地 `make check`、`-race` 全量测试通过（新增 `TestWindowRadiusMatchesOSCornerRadius`）；Windows 11 真机圆角观感待升级确认。
+
 ## [0.1.6] - 2026-12-29
 
 ### Fixed
