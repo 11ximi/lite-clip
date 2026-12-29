@@ -44,3 +44,19 @@ func TestPrepareForShowSelectsNewestEntry(t *testing.T) {
 		t.Fatalf("after filtered show selected = %q, want newest %q", got, items[0].ID)
 	}
 }
+
+func TestWindowRadiusMatchesOSCornerRadius(t *testing.T) {
+	dir := t.TempDir()
+	a := New(clip.NewStore(dir, 500), settings.NewStore(dir), settings.Default())
+	if got := a.windowRadius(); got != 16 {
+		t.Fatalf("fallback radius = %v, want 16", got)
+	}
+	a.WindowCornerRadius = func() float32 { return 8 }
+	if got := a.windowRadius(); got != 8 {
+		t.Fatalf("Windows 11 radius = %v, want 8", got)
+	}
+	a.WindowCornerRadius = func() float32 { return 0 }
+	if got := a.windowRadius(); got != 16 {
+		t.Fatalf("square-corner fallback = %v, want 16", got)
+	}
+}

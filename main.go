@@ -290,6 +290,7 @@ func main() {
 			Content:         ui.View(a.View),
 		})
 		_ = win.SetIcon(app.WindowIcon())
+		a.WindowCornerRadius = func() float32 { return float32(win.CornerRadius()) }
 
 		// Window 2: Dedicated standard native Settings window (independent of floating popup).
 		settingsWin := mygo.NewWindow(mygo.WindowOptions{

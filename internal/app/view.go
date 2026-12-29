@@ -62,7 +62,7 @@ func (a *App) View() {
 
 		root := ui.Column().Key("clip-root").Style(
 			s.Width(s.Fill), s.Height(s.Fill),
-			s.Background(shellBg), s.Radius(tokens.WorkspaceRadius),
+			s.Background(shellBg), s.Radius(func() float32 { return a.windowRadius() }),
 			s.BorderWidth(1), s.BorderColor(d.CardBorder),
 			s.Overflow(s.Clip),
 		)

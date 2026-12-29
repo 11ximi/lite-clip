@@ -108,6 +108,7 @@ type App struct {
 
 	// Platform & lifecycle hooks (wired in main.go, injectable in tests).
 	SystemDark         func() bool
+	WindowCornerRadius func() float32
 	Dispatch           func(func())
 	GetClipSeq         func() uint32
 	WriteText          func(string)
@@ -200,6 +201,19 @@ func New(clipStore *clip.Store, settingsStore *settings.Store, cfg settings.Sett
 	}
 	a.RefreshItems()
 	return a
+}
+
+// windowRadius matches the panel's rounded corners to the actual window corner
+// radius on screen (8 DIPs on Windows 11, configured radius on macOS, 0 on
+// square-cornered platforms), falling back to WorkspaceRadius so the panel
+// never leaves a transparent gap or double outline at its corners.
+func (a *App) windowRadius() float32 {
+	if a.WindowCornerRadius != nil {
+		if r := a.WindowCornerRadius(); r > 0 {
+			return r
+		}
+	}
+	return tokens.WorkspaceRadius
 }
 
 // Tokens computes the active Arc semantic design tokens.
