@@ -29,6 +29,13 @@
 - 本地验证：`make check`、`-race` 全量测试与 `-tags e2e` 交叉编译通过；已导出并目检深/浅色设置页预览（`764×571`，含 `Right: 138` 伪标题按钮安全区）。
 - 未验证：真实 Windows 上标题栏拖拽区域、系统最小化/最大化/关闭按钮叠放与 DWM 圆角观感仍需实机确认。
 
+## 面板圆角与系统窗口圆角对齐（0.1.7）
+
+- 问题：Windows 11 由 DWM 把窗口圆角裁切为 8 DIP，而面板根节点此前固定按 16 DIP 画圆角与描边，两个半径不一致，圆角外侧露出 DWM/材质形成一圈粗亮边（截图底部两角最明显）。
+- 修复：`App.windowRadius()` 通过 `Window.CornerRadius()` 读取当前窗口实际圆角（Windows 11 为 8、macOS 为配置的 14；Windows 10/Linux 返回 0 时回退 `WorkspaceRadius` 16），`clip-root` 使用该动态半径，使面板背景与描边和系统窗口轮廓同心对齐。
+- 本地验证：`make check`、`-race` 全量测试通过；新增 `TestWindowRadiusMatchesOSCornerRadius`。
+- 未验证：Windows 11 真机圆角对齐后的实际观感待升级确认。
+
 ## 仍需 Windows 真机验收的边界
 
 - Win11 22H2+ 原生 DWM Acrylic 与 Win10 着色器毛玻璃实际视觉观感
