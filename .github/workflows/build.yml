@@ -155,9 +155,11 @@ jobs:
             echo '::error::Missing release notes in CHANGELOG.md.' >&2
             exit 1
           fi
-          printf '\n### Build notice\n\n' >> release-notes.md
-          printf -- '- Windows 安装包暂未配置代码签名，首次运行时可能看到 SmartScreen 提示。\n' >> release-notes.md
-          printf -- '- 本次发布包含签名自动更新清单（windows/amd64），已安装版本可从设置页检查并安装更新。\n' >> release-notes.md
+          {
+            printf '\n### Build notice\n\n'
+            printf -- '- Windows 安装包暂未配置代码签名，首次运行时可能看到 SmartScreen 提示。\n'
+            printf -- '- 本次发布包含签名自动更新清单（windows/amd64），已安装版本可从设置页检查并安装更新。\n'
+          } >> release-notes.md
           create_flags=()
           if [[ "$RELEASE_TAG" == *-* ]]; then
             create_flags=(--prerelease)
