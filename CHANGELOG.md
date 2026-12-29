@@ -2,6 +2,14 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.5] - 2026-12-29
+
+### Fixed
+- 按 `Alt+V` 打开面板时始终默认选中最新一条（列表同时滚回顶部），不再沿用上次关闭前的选中条目；`PrepareForShow` 会清空旧选中并回到最新条目，新增 `TestPrepareForShowSelectsNewestEntry`。
+
+### Notes
+- 本地 `make check` 与 `-race` 全量测试通过；升级后可观察每次唤出是否都定位在最新记录。
+
 ## [0.1.4] - 2026-12-29
 
 ### Fixed
