@@ -3,6 +3,12 @@
   "slug": "lite-clip",
   "identifier": "io.lite-clip.desktop",
   "version": "0.1.1",
+  "out": "dist",
+  "updates": {
+    "publicKey": "gSyS3NJe3iZg7SsC27ckvePsABuoA4z00rD46CGbG9Y=",
+    "github": "11ximi/lite-clip",
+    "deltas": 0
+  },
   "windows": {
     "displayName": "Lite Clip",
     "installDirName": "LiteClip",

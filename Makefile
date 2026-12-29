@@ -1,10 +1,13 @@
-.PHONY: dev fmt test race check build-win previews e2e-bin
+.PHONY: dev fmt hooks test race check build-win package-win previews e2e-bin
 
 dev:
 	go run . --demo
 
 fmt:
-	gofmt -w .
+	./tools/gofmt -w .
+
+hooks:
+	git config --local core.hooksPath .githooks
 
 test:
 	CGO_ENABLED=0 go test -count=1 ./...
@@ -13,8 +16,10 @@ race:
 	CGO_ENABLED=1 go test -race -count=1 ./...
 
 check:
-	test -z "$$(gofmt -l .)"
+	./tools/gofmt --check .
 	go run ./tools/ci version
+	go run ./tools/ci notes >/dev/null
+	go mod verify
 	go vet ./...
 	go tool mygo vet .
 	CGO_ENABLED=0 go test -count=1 ./...
@@ -27,6 +32,9 @@ check:
 
 build-win:
 	./scripts/build-windows.sh
+
+package-win:
+	go run ./tools/ci build windows/amd64
 
 previews:
 	LITE_CLIP_PREVIEW_DIR=dist/previews CGO_ENABLED=0 go test -run TestExportPreviews -count=1 ./internal/app

@@ -30,10 +30,11 @@
 ## 开发与构建
 
 ```sh
-make dev        # 使用模拟历史预览界面（--demo）
-make check      # gofmt + ci metadata + go vet + mygo vet + test + 6 平台交叉编译
-make race       # -race 数据竞争检查
-make build-win  # 构建 Windows 64 位应用包与 LiteClip.exe
+make dev          # 使用模拟历史预览界面（--demo）
+make check        # gofmt + ci metadata + go mod verify + go vet + mygo vet + test + 6 平台交叉编译
+make race         # -race 数据竞争检查
+make package-win  # 构建 Windows x64 安装包、便携包与签名更新清单（dist/release）
+make build-win    # 运行 scripts/build-windows.sh
 ```
 
-详细工程约定见 [AGENTS.md](AGENTS.md)，功能与验证边界见 [docs/FEATURE-MATRIX.md](docs/FEATURE-MATRIX.md) 与 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+详细工程约定见 [AGENTS.md](AGENTS.md)，发版与 Secrets 见 [RELEASING.md](RELEASING.md)，功能与验证边界见 [docs/FEATURE-MATRIX.md](docs/FEATURE-MATRIX.md) 与 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
