@@ -653,6 +653,17 @@ func (a *App) viewSettingsPrivacy(d tokens.Tokens) {
 		})
 		components.InsetDivider(d)
 
+		noiseSig := ui.NewSignal(a.Settings.IgnoreSelectionNoise)
+		components.SettingRow(d, i18n.T("Ignore border/separator selections"), i18n.T("Skips selections made only of border or divider characters (e.g. -----, ─────) and restores the previous clipboard item."), func() {
+			ui.Switch(noiseSig, "").Key("settings-ignore-selection-noise").Label(i18n.T("Ignore border/separator selections")).
+				Style(s.NoShrink(true)).
+				OnChange(func() {
+					a.Settings.IgnoreSelectionNoise = noiseSig.Peek()
+					a.SaveSettingsOnly()
+				})
+		})
+		components.InsetDivider(d)
+
 		ui.Column().Style(s.Width(s.Fill), s.Padding(12, 14), s.Gap(8)).Children(func() {
 			ui.Row().Style(s.Width(s.Fill), s.Align(s.Center), s.Gap(12)).Children(func() {
 				ui.Column().Style(s.Grow(1), s.MinWidth(200), s.Gap(2)).Children(func() {

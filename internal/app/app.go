@@ -731,6 +731,10 @@ func (a *App) RecordTextWithHTML(text, html, sourceProc string) bool {
 	if a.isSuppressed(clip.HashText(text)) {
 		return false
 	}
+	if a.Settings.IgnoreSelectionNoise && clip.IsBorderNoise(text) {
+		a.RestorePreviousClipboard()
+		return false
+	}
 	if _, added, err := a.Store.AddTextWithHTML(text, html, sourceProc); err != nil || !added {
 		return false
 	}
@@ -738,6 +742,53 @@ func (a *App) RecordTextWithHTML(text, html, sourceProc string) bool {
 	if a.OnTraySync != nil {
 		a.OnTraySync()
 	}
+	return true
+}
+
+// RestorePreviousClipboard writes the newest history item back to the OS
+// clipboard after a likely accidental border/separator selection overwrote it.
+func (a *App) RestorePreviousClipboard() bool {
+	if a.Store == nil {
+		return false
+	}
+	items := a.Store.All()
+	if len(items) == 0 {
+		return false
+	}
+	e := items[0]
+	if e.Kind == clip.KindText && clip.IsBorderNoise(e.Text) {
+		return false
+	}
+	switch e.Kind {
+	case clip.KindImage:
+		raw, err := a.ReadEntryImage(e)
+		if err != nil || len(raw) == 0 || a.WriteImage == nil {
+			return false
+		}
+		a.MarkSelfWrite(e.Hash)
+		if err := a.WriteImage(raw); err != nil {
+			return false
+		}
+	case clip.KindFiles:
+		if len(e.Files) == 0 || a.WriteFiles == nil {
+			return false
+		}
+		a.MarkSelfWrite(e.Hash)
+		if err := a.WriteFiles(e.Files); err != nil {
+			return false
+		}
+	default:
+		a.MarkSelfWrite(e.Hash)
+		switch {
+		case e.HTML != "" && a.WriteHTML != nil:
+			a.WriteHTML(e.Text, e.HTML)
+		case a.WriteText != nil:
+			a.WriteText(e.Text)
+		default:
+			return false
+		}
+	}
+	a.RecordSelfSequence()
 	return true
 }
 

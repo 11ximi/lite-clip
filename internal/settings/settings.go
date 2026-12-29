@@ -55,45 +55,47 @@ var DefaultIgnoredApps = []string{
 
 // Settings holds persisted application preferences.
 type Settings struct {
-	Theme              string   `json:"theme"`
-	AccentColor        string   `json:"accentColor"`
-	FontFamily         string   `json:"fontFamily"`
-	WindowMaterial     string   `json:"windowMaterial"`
-	MaterialOpacity    float64  `json:"materialOpacity"`
-	Language           string   `json:"language"`
-	Hotkey             string   `json:"hotkey"`
-	ClickAction        string   `json:"clickAction"`
-	PopupPosition      string   `json:"popupPosition"`
-	AutoPaste          bool     `json:"autoPaste"`
-	HideOnBlur         bool     `json:"hideOnBlur"`
-	MaxItems           int      `json:"maxItems"`
-	RetentionDays      int      `json:"retentionDays"`
-	IgnoreSecrets      bool     `json:"ignoreSecrets"`
-	IgnoredApps        []string `json:"ignoredApps"`
-	LaunchAtStartup    bool     `json:"launchAtStartup"`
-	StartMinimized     bool     `json:"startMinimized"`
-	AutoCheckUpdates   bool     `json:"autoCheckUpdates"`
-	AutoInstallUpdates bool     `json:"autoInstallUpdates"`
+	Theme                string   `json:"theme"`
+	AccentColor          string   `json:"accentColor"`
+	FontFamily           string   `json:"fontFamily"`
+	WindowMaterial       string   `json:"windowMaterial"`
+	MaterialOpacity      float64  `json:"materialOpacity"`
+	Language             string   `json:"language"`
+	Hotkey               string   `json:"hotkey"`
+	ClickAction          string   `json:"clickAction"`
+	PopupPosition        string   `json:"popupPosition"`
+	AutoPaste            bool     `json:"autoPaste"`
+	HideOnBlur           bool     `json:"hideOnBlur"`
+	MaxItems             int      `json:"maxItems"`
+	RetentionDays        int      `json:"retentionDays"`
+	IgnoreSecrets        bool     `json:"ignoreSecrets"`
+	IgnoreSelectionNoise bool     `json:"ignoreSelectionNoise"`
+	IgnoredApps          []string `json:"ignoredApps"`
+	LaunchAtStartup      bool     `json:"launchAtStartup"`
+	StartMinimized       bool     `json:"startMinimized"`
+	AutoCheckUpdates     bool     `json:"autoCheckUpdates"`
+	AutoInstallUpdates   bool     `json:"autoInstallUpdates"`
 }
 
 // Default returns clean initial preferences.
 func Default() Settings {
 	return Settings{
-		Theme:              "system",
-		WindowMaterial:     tokens.MaterialGlass,
-		MaterialOpacity:    tokens.MaterialDefaultOpacity,
-		Language:           kiti18n.System,
-		Hotkey:             DefaultHotkey,
-		ClickAction:        ClickActionPaste,
-		PopupPosition:      PopupCursor,
-		AutoPaste:          true,
-		HideOnBlur:         true,
-		MaxItems:           DefaultMaxItems,
-		RetentionDays:      DefaultRetentionDays,
-		IgnoreSecrets:      true,
-		IgnoredApps:        append([]string(nil), DefaultIgnoredApps...),
-		AutoCheckUpdates:   true,
-		AutoInstallUpdates: false,
+		Theme:                "system",
+		WindowMaterial:       tokens.MaterialGlass,
+		MaterialOpacity:      tokens.MaterialDefaultOpacity,
+		Language:             kiti18n.System,
+		Hotkey:               DefaultHotkey,
+		ClickAction:          ClickActionPaste,
+		PopupPosition:        PopupCursor,
+		AutoPaste:            true,
+		HideOnBlur:           true,
+		MaxItems:             DefaultMaxItems,
+		RetentionDays:        DefaultRetentionDays,
+		IgnoreSecrets:        true,
+		IgnoreSelectionNoise: true,
+		IgnoredApps:          append([]string(nil), DefaultIgnoredApps...),
+		AutoCheckUpdates:     true,
+		AutoInstallUpdates:   false,
 	}
 }
 

@@ -46,6 +46,8 @@ docs/                    FEATURE-MATRIX.md 与 VERIFICATION.md
 - `mygo vet .` 必须保持零警告。
 - 必须兼容 `c.Vibrancy()` 开关两种状态（Win11 原生 Acrylic / Win10 着色器玻璃 / Linux 不透明回退），以及 `ReduceMotion` 与 `TextScale`（1.25×/1.5×）无障碍缩放。
 - 面板隐藏后必须释放图片位图缓存（`ReleaseImageCache`）并触发 `appkit.NewWindowIdleTrimmer` 回收工作集内存。
+- 终端自动粘贴按目标窗口选择按键：Windows Terminal 用 `Ctrl+Shift+V`，旧控制台/mintty/WezTerm/Alacritty/PuTTY 等用 `Shift+Insert`，普通应用保持 `Ctrl+V`（`winclip.pasteChordFor`）。
+- 防误触选中：仅由边框/分隔线字符组成且重复的文本（`clip.IsBorderNoise`）不写入历史并恢复上一份剪贴板内容；设置项为 `Settings.IgnoreSelectionNoise`（默认开启）。
 - **反膨胀红线**：不联网上传历史、不劫持系统 `Win+V`、不塞入 OCR/AI 改写/插件市场/表情包全家桶。
 
 ## 4. 提交前必跑验证
