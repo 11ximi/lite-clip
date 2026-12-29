@@ -78,6 +78,10 @@ func pasteChordFor(processName, className string) pasteChord {
 	switch {
 	case p == "windowsterminal.exe" || c == "cascadia_hosting_window_class":
 		return pasteCtrlShiftV
+	case p == "tern.exe" || c == "stencilwindow":
+		// Tern's terminal and agent chats paste with Shift+Insert on Windows;
+		// Ctrl+V is passed to the program (Claude Code uses it for images).
+		return pasteShiftInsert
 	case c == "consolewindowclass" || terminalProcesses[p] || terminalClasses[c]:
 		return pasteShiftInsert
 	}

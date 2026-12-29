@@ -8,7 +8,7 @@
 - **键盘零鼠标流**：
   - 唤出即聚焦搜索框，支持按文本、自定义别名、文件路径、来源应用实时搜索；
   - `↑`/`↓`/`Home`/`End` 选条目，`Tab`/`Shift+Tab` 切分类（全部 / 已固定 / 文本 / 图片 / 链接 / 文件）；
-  - `Enter` 纯文本粘贴（图片粘贴图片、文件粘贴文件）并自动还原焦点发送粘贴：普通应用 `Ctrl+V`，Windows Terminal（含 WSL）`Ctrl+Shift+V`，旧控制台 / Git Bash / WezTerm / Alacritty / PuTTY 等 `Shift+Insert`；
+  - `Enter` 纯文本粘贴（图片粘贴图片、文件粘贴文件）并自动还原焦点发送粘贴：普通应用 `Ctrl+V`，Windows Terminal（含 WSL）`Ctrl+Shift+V`，Tern / 旧控制台 / Git Bash / WezTerm / Alacritty / PuTTY 等 `Shift+Insert`；
   - `Shift+Enter` 仅写回剪贴板；`Ctrl+Shift+Enter` 粘贴富文本 HTML（或以纯文本粘贴文件路径）；
   - `Alt+1~9` 瞬贴前 9 项、`Ctrl+P` 固定、`Del` 删除、`Ctrl+F` 聚焦搜索、`Ctrl+,` 打开设置。
 - **左右分栏高密度预览与开发者变换**：
