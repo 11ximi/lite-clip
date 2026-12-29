@@ -2,6 +2,14 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.6] - 2026-12-29
+
+### Fixed
+- 统一设置窗口与 Lite 家族 Arc 布局：移除顶部单独的灰色标题栏色带，侧栏与右侧内容区通顶铺满，应用图标与「Lite Clip 设置」并入侧栏头部，右侧顶部只保留透明窗口拖拽条并为系统标题按钮预留安全区；解决设置页上方出现一大块边框/空白横带的问题。
+
+### Notes
+- 本地 `make check`、`-race` 全量测试通过，并导出深/浅色设置页预览目检；Windows 真机标题栏拖拽与系统按钮叠放待升级后确认。
+
 ## [0.1.5] - 2026-12-29
 
 ### Fixed

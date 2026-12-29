@@ -2,7 +2,7 @@
   "name": "LiteClip",
   "slug": "lite-clip",
   "identifier": "io.lite-clip.desktop",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "out": "dist",
   "updates": {
     "publicKey": "gSyS3NJe3iZg7SsC27ckvePsABuoA4z00rD46CGbG9Y=",
