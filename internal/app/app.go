@@ -433,8 +433,9 @@ func (a *App) CloseDetail() {
 	a.FocusSearch()
 }
 
-// PrepareForShow resets transient detail/search state, refreshes relative timestamps,
-// runs throttled TTL expiry pruning, and focuses the search bar right before showing.
+// PrepareForShow resets transient detail/search/selection state, refreshes
+// relative timestamps, runs throttled TTL expiry pruning, and focuses the search
+// bar right before showing. Selection always starts at the newest entry.
 func (a *App) PrepareForShow() {
 	a.DetailOpen.Set(false)
 	a.Editing.Set(false)
@@ -444,6 +445,10 @@ func (a *App) PrepareForShow() {
 	}
 	if a.Filter.Peek() != clip.FilterAll {
 		a.Filter.Set(clip.FilterAll)
+	}
+	// 每次唤出都从最新一条开始，不沿用上次选中（列表稍后会滚回顶部）。
+	if a.SelectedID.Peek() != "" {
+		a.SelectedID.Set("")
 	}
 	now := a.Now()
 	a.mu.Lock()
