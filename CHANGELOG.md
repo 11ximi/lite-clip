@@ -2,6 +2,19 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.2] - 2026-12-29
+
+### Added
+- 补齐 GitHub Actions 发布工作流 `.github/workflows/build.yml`：依赖校验、格式与静态检查、cgo-free 与 `-race` 全量测试、六平台交叉编译、`actionlint`；tag 触发 Windows x64 原生测试与打包（NSIS 安装包、便携 zip、签名更新归档/清单与 SHA-256 校验），校验通过后自动创建并公开 GitHub Release；`workflow_dispatch` 可手动构建 Artifacts。
+- 启用签名自动更新：`mygo.json` 增加 `updates`（Ed25519 公钥与 GitHub 更新源），发布流水线使用 `MYGO_UPDATER_PRIVATE_KEY` Secret 生成 `update-windows-amd64.json`、更新归档与安装包，已安装版本可从设置页升级。
+- 新增 `tools/ci build <os/arch>`（MyGo 构建 + NSIS 安装包 + 收集/校验产物）、`RELEASING.md`、PR/Issue 模板、`.githooks/pre-commit` 与 `tools/gofmt`。
+
+### Changed
+- `scripts/build-windows.sh` 与 `Makefile` 统一走 `tools/ci build windows/amd64`，`make check` 增加 `go mod verify` 与 `tools/ci notes` 校验。
+
+### Notes
+- 本地已通过 `make check`、`-race` 全量测试、`actionlint` 与 `tools/ci build windows/amd64` 打包验证（含安装包、便携包、更新清单与校验和）；Windows 原生 runner 测试、tag 发版与真机安装/自动更新重启由本版本发布流水线首次验证。
+
 ## [0.1.1] - 2026-12-28
 
 ### Added
