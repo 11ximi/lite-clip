@@ -12,7 +12,8 @@ Lite Clip 是 Lite 家族（Layer 2）中基于 Go + [MyGo 1.0](https://github.c
 | MyGo | `github.com/egoist/mygo v1.0.0-beta.15`（与 `lite-ui` 锁定一致，禁止引入 WebView / HTML 前端页） |
 | 底座库 | `github.com/11ximi/lite-kit v0.6.0`、`github.com/11ximi/lite-ui v0.8.0` |
 | 构建约束 | `CGO_ENABLED=0`；Windows 构建固定 `-tags mygo_nowebview -gcflags=all=-l` 与 `-H=windowsgui` |
-| 版本来源 | `mygo.json` 的 `version` 为单一事实来源，需与 `CHANGELOG.md` 顶部发行节一致 |
+| 版本来源 | `mygo.json` 的 `version` 为单一事实来源，需与 `CHANGELOG.md` 顶部发行节和 Git tag 一致；发版见 [`RELEASING.md`](RELEASING.md) |
+| 发布与更新 | Windows x64 NSIS 安装包 + 便携 zip + 签名更新清单（`MYGO_UPDATER_PRIVATE_KEY` Secret）；tag 推送自动公开 Release |
 
 ## 2. 目录结构与依赖方向
 
@@ -24,9 +25,13 @@ internal/
 ├── winclip/             无 cgo Win32 系统调用（前景进程识别、隐私标志检测、UIPI 安全粘贴）（零 MyGo 依赖）
 ├── i18n/                中英双语目录（复用 lite-kit/i18n，由 i18ncheck 静态审计）
 └── app/                 MyGo 1.0 保留式 UI（Arc 玻璃面板、预览、内联编辑、确认弹窗、四栏设置、自动更新桥接）
-tools/ci/                包装 lite-kit/packaging 的本地与 CI 校验/打包命令
-scripts/                 Windows 原子替换构建脚本与图标生成工具
+tools/ci/                包装 lite-kit/packaging 的本地与 CI 校验/打包命令（version/notes/build/installer/collect）
+tools/gofmt               使用 go.mod 选定 Go 工具链的 gofmt 封装（--check 用于 CI/钩子）
+scripts/                 Windows 打包脚本（scripts/build-windows.sh 调用 tools/ci build）与图标生成工具
+.githooks/pre-commit     提交前对暂存 Go 文件执行 ./tools/gofmt --check .
 assets/                  Windows 多分辨率图标 LiteClip.ico
+.github/                 CI 与发布流水线（workflows/build.yml）、PR 与 Issue 模板
+RELEASING.md             版本规则、tag 发版流程、Secrets 与本地打包命令
 docs/                    FEATURE-MATRIX.md 与 VERIFICATION.md
 ```
 
@@ -49,6 +54,8 @@ docs/                    FEATURE-MATRIX.md 与 VERIFICATION.md
 make check
 CGO_ENABLED=1 go test -race -count=1 ./...
 ```
+
+发版、Secrets 与 CI 行为见 [`RELEASING.md`](RELEASING.md)。
 
 涉及界面布局修改时，必须导出无头预览图并逐张目检：
 

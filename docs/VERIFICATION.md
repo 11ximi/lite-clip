@@ -12,7 +12,9 @@
 - 数据竞争检查：`CGO_ENABLED=1 go test -race -count=1 ./...`
 - MyGo 1.0 响应式诊断：`ui.NewTester` 校验 `Untracked() == 0`、`OwnedWrites() == 0`、`StaticEffects() == 0`，覆盖暗色/亮色、玻璃开关、减弱动效、`TextScale: 1.5` 与最小尺寸 `620×400`
 - 6 桌面目标平台无 cgo 交叉编译：`windows/amd64`、`windows/arm64`、`darwin/arm64`、`darwin/amd64`、`linux/amd64`、`linux/arm64`
-- Windows 生产参数构建：`scripts/build-windows.sh` 生成 `dist/windows-amd64/LiteClip.exe` + `.mygo-files`
+- Windows 生产参数构建与打包：`MYGO_UPDATER_PRIVATE_KEY=<lite-clip 私钥> go run ./tools/ci build windows/amd64` 生成 `dist/windows-amd64/LiteClip.exe`、NSIS 安装包 `lite-clip-setup-<version>-amd64.exe`、便携包 `lite-clip-<version>-windows-amd64.zip`、签名更新归档 `lite-clip-<version>-windows-amd64.tar.gz` + `update-windows-amd64.json` 与 `SHA256SUMS-windows-amd64.txt`（本机以 0.1.1 验证产物齐全且签名清单生成成功）
+- 工作流静态校验：`go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12` 零警告
+- Windows 原生 runner 测试、tag 自动发版与安装包真机安装/自动更新重启尚未在 CI/真机执行（待在 GitHub Actions 上由下一个 tag 验证）
 
 ## 仍需 Windows 真机验收的边界
 
