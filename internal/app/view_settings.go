@@ -71,26 +71,27 @@ func (a *App) SettingsView() {
 			return shellBg()
 		}))
 
-		root := ui.Column().Key("settings-window-root").Style(
-			s.Width(s.Fill), s.Height(s.Fill),
+		root := ui.Row().Key("settings-window-root").Style(
+			s.Width(s.Fill), s.Height(s.Fill), s.Align(s.Stretch),
 			s.Background(shellBg), s.Overflow(s.Clip),
 		)
 		root.Children(func() {
-			a.viewSettingsTitleBar(d)
+			a.viewSettingsSidebar(d)
 
-			ui.Row().Style(
-				s.Grow(1), s.Width(s.Fill), s.MinHeight(0), s.Align(s.Stretch),
+			// Right pane extends to the top so there is no separate titlebar band;
+			// the drag strip reserves room for the native caption buttons.
+			ui.Column().Key("settings-main").Style(
+				s.Grow(1), s.MinWidth(0), s.Height(s.Fill),
+				s.Background(func() s.Color {
+					return tokens.WorkspacePaneBgWith(d, a.MaterialModeSig.Get(), k.vib, false)
+				}),
 			).Children(func() {
-				a.viewSettingsSidebar(d)
+				a.viewSettingsDragBar()
 
-				// Right scrollable content pane.
 				scroll := ui.NewScrollState()
 				ui.Column().Key("settings-content-scroll").TrackScroll(scroll).KeepScrollbars(true).ScrollbarAxes(false, true).Style(
-					s.Grow(1), s.MinWidth(0), s.Height(s.Fill), s.Overflow(s.Scroll),
-					s.Padding(20, 24, 28, 22), s.Gap(16),
-					s.Background(func() s.Color {
-						return tokens.WorkspacePaneBgWith(d, a.MaterialModeSig.Get(), k.vib, false)
-					}),
+					s.Grow(1), s.Width(s.Fill), s.MinHeight(0), s.Overflow(s.Scroll),
+					s.Padding(10, 24, 28, 22), s.Gap(16),
 				).Children(func() {
 					ui.DynamicOn(func() string { return a.SettingsTab.Get() }, func(tab string) {
 						switch tab {
@@ -125,47 +126,64 @@ func (a *App) SettingsView() {
 	})
 }
 
+// viewSettingsTitleBar renders the brand header inside the sidebar, aligned
+// with the native titlebar height and respecting macOS traffic-light insets.
 func (a *App) viewSettingsTitleBar(d tokens.Tokens) {
 	c := ui.Current()
-	size := c.Size()
 	bar := c.TitleBar()
 	layout := func() components.TitleBarMetrics {
-		return components.TitleBarLayout(size.Get().Width, bar.Get())
+		return components.TitleBarLayout(c.Size().Get().Width, bar.Get())
 	}
 
 	ui.Row().Key("settings-titlebar").Style(
 		s.Width(s.Fill), s.NoShrink(true), s.Align(s.Center), s.Gap(8),
-		s.BorderWidth(0, 0, 1, 0), s.BorderColor(d.Line1),
 		s.Height(func() s.Length { return s.Px(max(float32(38), layout().Height)) }),
 		s.Padding(func() s.Edges {
 			l := layout()
-			return s.Pad(0, l.RightPadding+10, 0, max(float32(14), l.LeftPadding+10))
+			return s.Pad(0, 4, 0, max(float32(4), l.LeftPadding))
+		}),
+	).DragWindow().Children(func() {
+		if src := BrandIcon(); src != nil {
+			ui.Image(func() ui.ImageSource { return src }).Style(
+				s.Width(18), s.Height(18), s.Radius(4), s.Overflow(s.Clip), s.NoShrink(true),
+			)
+		} else if svg := icons.Get("clipboard"); svg != nil {
+			ui.Icon(svg).Style(s.FontSize(tokens.IconMd), s.TextColor(d.Accent), s.NoShrink(true))
+		}
+		ui.Text(i18n.T("Lite Clip Settings")).Style(
+			s.FontSize(tokens.BodySize), s.FontWeight(600), s.TextColor(d.Text), s.SingleLine(true),
+		)
+	})
+}
+
+// viewSettingsDragBar reserves the native caption area at the top of the
+// content pane and makes the rest of that strip draggable.
+func (a *App) viewSettingsDragBar() {
+	c := ui.Current()
+	bar := c.TitleBar()
+	layout := func() components.TitleBarMetrics {
+		return components.TitleBarLayout(c.Size().Get().Width, bar.Get())
+	}
+	ui.Row().Key("settings-content-titlebar").Style(
+		s.Width(s.Fill), s.NoShrink(true), s.Align(s.Center),
+		s.Height(func() s.Length { return s.Px(max(float32(38), layout().Height)) }),
+		s.Padding(func() s.Edges {
+			l := layout()
+			return s.Pad(0, l.RightPadding+10, 0, 0)
 		}),
 	).Children(func() {
-		ui.Row().Key("settings-titlebar-drag").Style(
-			s.Grow(1), s.Height(s.Fill), s.Gap(8), s.Align(s.Center),
-		).DragWindow().Children(func() {
-			if src := BrandIcon(); src != nil {
-				ui.Image(func() ui.ImageSource { return src }).Style(
-					s.Width(18), s.Height(18), s.Radius(4), s.Overflow(s.Clip), s.NoShrink(true),
-				)
-			} else if svg := icons.Get("clipboard"); svg != nil {
-				ui.Icon(svg).Style(s.FontSize(tokens.IconMd), s.TextColor(d.Accent), s.NoShrink(true))
-			}
-			ui.Text(i18n.T("Lite Clip Settings")).Style(
-				s.FontSize(tokens.BodySize), s.FontWeight(600), s.TextColor(d.Text), s.SingleLine(true),
-			)
-		})
+		ui.Box().Key("settings-content-drag").Style(s.Grow(1), s.Height(s.Fill)).DragWindow()
 	})
 }
 
 func (a *App) viewSettingsSidebar(d tokens.Tokens) {
 	ui.Column().Key("settings-sidebar").Style(
 		s.Width(196), s.NoShrink(true), s.Height(s.Fill),
-		s.Padding(14, 10, 12, 10), s.Gap(4),
+		s.Padding(0, 10, 12, 10), s.Gap(4),
 		s.Background(tokens.ModalSidebarBg(d)),
 		s.BorderWidth(0, 1, 0, 0), s.BorderColor(d.Line1),
 	).Children(func() {
+		a.viewSettingsTitleBar(d)
 		tabs := []struct {
 			id, icon, label string
 		}{
