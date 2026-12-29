@@ -23,6 +23,12 @@
 - 本地验证：`make check`（含 `go mod verify`、`go vet`、`go tool mygo vet .`、全量测试与六平台交叉编译）与 `CGO_ENABLED=1 go test -race -count=1 ./...` 通过；新增 `TestIsBorderNoise`、`TestPasteChordForTerminals`、`TestBorderNoiseRestoresPreviousClipboard`、`TestBorderNoiseWithoutHistoryIsSkipped`。
 - 未验证：新增设置行在 Windows 设置窗口实机视觉、Windows Terminal/旧控制台/Git Bash 等终端的真实粘贴焦点时序与恢复剪贴板在多格式应用间的实机表现，仍需 Windows 真机确认。
 
+## 设置窗口与 Lite 家族统一（0.1.6）
+
+- 移除设置窗口顶部单独的灰色标题栏色带：侧栏与右侧内容区从窗口顶部通顶铺满，品牌标题并入侧栏头部（`settings-titlebar`），右侧顶部只保留透明拖拽条并为系统标题按钮预留 `TitleBar().Right` 安全区；内容区去掉原先独立背景层，避免出现大块顶部“边框”视觉。
+- 本地验证：`make check`、`-race` 全量测试与 `-tags e2e` 交叉编译通过；已导出并目检深/浅色设置页预览（`764×571`，含 `Right: 138` 伪标题按钮安全区）。
+- 未验证：真实 Windows 上标题栏拖拽区域、系统最小化/最大化/关闭按钮叠放与 DWM 圆角观感仍需实机确认。
+
 ## 仍需 Windows 真机验收的边界
 
 - Win11 22H2+ 原生 DWM Acrylic 与 Win10 着色器毛玻璃实际视觉观感
