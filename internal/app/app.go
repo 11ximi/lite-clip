@@ -24,7 +24,7 @@ import (
 )
 
 // Version is the fallback development version when MyGo production metadata is absent.
-const Version = "0.1.8"
+const Version = "0.1.9"
 
 // ProjectURL is the GitHub repository URL shown in Settings > Updates & About.
 const ProjectURL = "https://github.com/11ximi/lite-clip"
