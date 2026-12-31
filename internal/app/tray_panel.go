@@ -19,7 +19,7 @@ func (a *App) TrayPanel() trayui.Panel {
 	showRow := trayui.Row{
 		Key:   "show",
 		Icon:  "clipboard",
-		Label: i18n.T("Show Lite Clip"),
+		Label: i18n.T("Open"),
 		Hint:  a.Settings.Hotkey,
 		OnClick: func() {
 			if a.ShowPanel != nil {
@@ -48,7 +48,7 @@ func (a *App) TrayPanel() trayui.Panel {
 	clearRow := trayui.Row{
 		Key:    "clear-unpinned",
 		Icon:   "trash",
-		Label:  i18n.T("Clear unpinned history"),
+		Label:  i18n.T("Clear unpinned"),
 		Danger: true,
 		OnClick: func() {
 			if a.ShowPanel != nil {

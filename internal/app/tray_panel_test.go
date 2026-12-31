@@ -36,7 +36,7 @@ func TestTrayPanelReflectsPauseAndActions(t *testing.T) {
 
 	p := a.TrayPanel()
 	show := clipTrayRow(t, p, "show")
-	if show.Label != i18n.T("Show Lite Clip") || show.Hint != "Alt+C" {
+	if show.Label != i18n.T("Open") || show.Hint != "Alt+C" {
 		t.Fatalf("show row wrong: %+v", show)
 	}
 	show.OnClick()
@@ -55,7 +55,7 @@ func TestTrayPanelReflectsPauseAndActions(t *testing.T) {
 		t.Fatal("panel did not reflect paused state")
 	}
 	clear := clipTrayRow(t, p, "clear-unpinned")
-	if clear.Label != i18n.T("Clear unpinned history") || !clear.Danger {
+	if clear.Label != i18n.T("Clear unpinned") || !clear.Danger {
 		t.Fatalf("clear row wrong: %+v", clear)
 	}
 	settingsRow := clipTrayRow(t, p, "settings")
