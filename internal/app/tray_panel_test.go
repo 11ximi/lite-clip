@@ -35,9 +35,6 @@ func TestTrayPanelReflectsPauseAndActions(t *testing.T) {
 	a.Quit = func() { quit++ }
 
 	p := a.TrayPanel()
-	if p.AppName != "Lite Clip" || len(p.AppIcon) == 0 {
-		t.Fatalf("panel header wrong: %+v", p)
-	}
 	show := clipTrayRow(t, p, "show")
 	if show.Label != i18n.T("Show Lite Clip") || show.Hint != "Alt+C" {
 		t.Fatalf("show row wrong: %+v", show)

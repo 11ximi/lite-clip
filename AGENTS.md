@@ -10,7 +10,7 @@ Lite Clip 是 Lite 家族（Layer 2）中基于 Go + [MyGo 1.0](https://github.c
 | --- | --- |
 | Go | `1.27.4` |
 | MyGo | `github.com/egoist/mygo v1.0.0-beta.15`（与 `lite-ui` 锁定一致，禁止引入 WebView / HTML 前端页） |
-| 底座库 | `github.com/11ximi/lite-kit v0.6.0`、`github.com/11ximi/lite-ui v0.8.0` |
+| 底座库 | `github.com/11ximi/lite-kit v0.6.0`、`github.com/11ximi/lite-ui v0.9.0` |
 | 构建约束 | `CGO_ENABLED=0`；Windows 构建固定 `-tags mygo_nowebview -gcflags=all=-l` 与 `-H=windowsgui` |
 | 版本来源 | `mygo.json` 的 `version` 为单一事实来源，需与 `CHANGELOG.md` 顶部发行节和 Git tag 一致；发版见 [`RELEASING.md`](RELEASING.md) |
 | 发布与更新 | Windows x64 NSIS 安装包 + 便携 zip + 签名更新清单（`MYGO_UPDATER_PRIVATE_KEY` Secret）；tag 推送自动公开 Release |
