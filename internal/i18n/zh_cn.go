@@ -19,6 +19,7 @@ var zhCN = map[string]string{
 	"Pause recording":                       "暂停记录",
 	"Resume recording":                      "恢复记录",
 	"Recording paused":                      "已暂停记录",
+	"Open":                                  "打开",
 	"Show Lite Clip":                        "打开 Lite Clip",
 	"Clear unpinned history":                "清空未固定记录",
 	"Quit":                                  "退出",
