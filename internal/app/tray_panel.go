@@ -9,16 +9,11 @@ import (
 // TrayPanel builds the shared Arc tray panel snapshot for Lite Clip.
 func (a *App) TrayPanel() trayui.Panel {
 	paused := a.Paused.Peek()
-	status := i18n.Tf("Lite Clip · %d items", a.Store.Count())
 	pauseLabel := i18n.T("Pause recording")
 	pauseIcon := "pause"
 	if paused {
-		status = i18n.T("Lite Clip · Paused")
 		pauseLabel = i18n.T("Resume recording")
 		pauseIcon = "play"
-	}
-	if a.HotkeyError.Peek() != "" {
-		status = i18n.Tf("Lite Clip · Hotkey conflict (%s)", a.Settings.Hotkey)
 	}
 
 	showRow := trayui.Row{
@@ -74,9 +69,6 @@ func (a *App) TrayPanel() trayui.Panel {
 	}
 
 	return trayui.Panel{
-		AppName: "Lite Clip",
-		AppIcon: TrayIcon(),
-		Status:  status,
 		Sections: []trayui.Section{
 			{Rows: []trayui.Row{showRow, pauseRow, settingsRow}},
 			{Rows: []trayui.Row{clearRow}},
