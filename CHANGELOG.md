@@ -2,6 +2,15 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.10] - 2026-12-31
+
+### Changed
+- 托盘面板宽度改为按内容自适应（最小 168 DIP、最大 248 DIP，`lite-ui v0.10.0`），短菜单不再在右侧保留大块空白。
+- 托盘操作项精简文案：「打开 Lite Clip」改为「打开」，「清空未固定记录」改为「清空未固定」。
+
+### Notes
+- 已通过本地 `gofmt`、`go vet ./...`、`CGO_ENABLED=0 go test -count=1 ./...` 与 CI；Windows 真机托盘宽度与观感待升级确认。
+
 ## [0.1.9] - 2026-12-31
 
 ### Changed
