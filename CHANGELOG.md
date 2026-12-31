@@ -2,6 +2,14 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.9] - 2026-12-31
+
+### Changed
+- 托盘右键菜单升级至共享 `lite-ui v0.9.0` 的紧凑操作菜单：移除顶部应用名/状态与正在播放媒体区，只保留打开 Lite Clip、暂停/恢复录制、设置、清除未固定历史与退出等操作行；面板宽度与行高收紧，Linux 原生菜单同步只保留操作项。
+
+### Notes
+- 已通过本地 `gofmt`、`go vet ./...`、`CGO_ENABLED=0 go test -count=1 ./...` 与 CI；Windows 真机托盘 Flyout 观感与 Acrylic 材质待升级确认。
+
 ## [0.1.8] - 2026-12-30
 
 ### Changed
