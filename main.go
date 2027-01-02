@@ -119,7 +119,7 @@ func main() {
 		KitConfig: setupKitConfig(currentVersion()),
 		BuildUI: func(opts kitsetup.Options, eng *kitsetup.Engine) setupui.Config {
 			app.RegisterIcons()
-			lang := i18n.Resolve(i18n.System, []string{mygo.App.Locale()})
+			lang := i18n.Resolve(i18n.System, mygo.App.PreferredLanguages())
 			return setupui.Config{
 				AppName:             appDisplayName,
 				AppExeName:          appExeName,
@@ -196,7 +196,7 @@ func main() {
 		cfg.LaunchAtStartup, cfg.StartMinimized = readEnabled(), readSilent()
 	}
 
-	sysLocale := mygo.App.Locale()
+	sysLocale := systemUILocale(mygo.App.PreferredLanguages())
 	i18n.SetLanguage(i18n.Resolve(cfg.Language, []string{sysLocale}))
 	appkit.ApplyThemeSource(cfg.Theme)
 
@@ -765,4 +765,21 @@ func main() {
 	if err := mygo.App.Run(); err != nil {
 		log.Fatal(err)
 	}
+}
+
+// systemUILocale returns the first OS preferred UI language tag that the app
+// is translated into (zh/en), or the first tag otherwise. mygo.App.Locale()
+// must not be used here: it reports the language the app itself is written in
+// (English without mygo catalogs), not the user's system language.
+func systemUILocale(prefs []string) string {
+	for _, tag := range prefs {
+		base, _, _ := strings.Cut(strings.ToLower(strings.ReplaceAll(tag, "_", "-")), "-")
+		if base == "zh" || base == "en" {
+			return tag
+		}
+	}
+	if len(prefs) > 0 {
+		return prefs[0]
+	}
+	return ""
 }
