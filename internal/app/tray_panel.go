@@ -6,7 +6,9 @@ import (
 	"github.com/11ximi/lite-clip/internal/i18n"
 )
 
-// TrayPanel builds the shared Arc tray panel snapshot for Lite Clip.
+// TrayPanel builds the shared Arc tray panel snapshot for Lite Clip using the
+// Lite-family skeleton: Show window, app-specific pause/resume, Settings… and
+// Quit. Clearing unpinned history stays in the main window and Settings.
 func (a *App) TrayPanel() trayui.Panel {
 	paused := a.Paused.Peek()
 	pauseLabel := i18n.T("Pause recording")
@@ -16,17 +18,6 @@ func (a *App) TrayPanel() trayui.Panel {
 		pauseIcon = "play"
 	}
 
-	showRow := trayui.Row{
-		Key:   "show",
-		Icon:  "clipboard",
-		Label: i18n.T("Open"),
-		Hint:  a.Settings.Hotkey,
-		OnClick: func() {
-			if a.ShowPanel != nil {
-				a.ShowPanel()
-			}
-		},
-	}
 	pauseRow := trayui.Row{
 		Key:   "pause",
 		Icon:  pauseIcon,
@@ -35,46 +26,31 @@ func (a *App) TrayPanel() trayui.Panel {
 			a.trayDispatch(func() { a.TogglePause() })
 		},
 	}
-	settingsRow := trayui.Row{
-		Key:   "settings",
-		Icon:  "settings",
-		Label: i18n.T("Settings"),
-		OnClick: func() {
+
+	return trayui.FamilyPanel(trayui.FamilyOptions{
+		Labels: trayui.FamilyLabels{
+			Show:     i18n.T("Show window"),
+			Settings: i18n.T("Settings…"),
+			Quit:     i18n.T("Quit"),
+		},
+		ShowHint: a.Settings.Hotkey,
+		Show: func() {
+			if a.ShowPanel != nil {
+				a.ShowPanel()
+			}
+		},
+		Settings: func() {
 			if a.ShowSettingsWindow != nil {
 				a.ShowSettingsWindow()
 			}
 		},
-	}
-	clearRow := trayui.Row{
-		Key:    "clear-unpinned",
-		Icon:   "trash",
-		Label:  i18n.T("Clear unpinned"),
-		Danger: true,
-		OnClick: func() {
-			if a.ShowPanel != nil {
-				a.ShowPanel()
-			}
-			a.trayDispatch(func() { a.RequestClearUnpinned() })
-		},
-	}
-	quitRow := trayui.Row{
-		Key:   "quit",
-		Icon:  "power",
-		Label: i18n.T("Quit"),
-		OnClick: func() {
+		Quit: func() {
 			if a.Quit != nil {
 				a.Quit()
 			}
 		},
-	}
-
-	return trayui.Panel{
-		Sections: []trayui.Section{
-			{Rows: []trayui.Row{showRow, pauseRow, settingsRow}},
-			{Rows: []trayui.Row{clearRow}},
-			{Rows: []trayui.Row{quitRow}},
-		},
-	}
+		Extra: []trayui.Section{{Rows: []trayui.Row{pauseRow}}},
+	})
 }
 
 // trayDispatch runs fn on the UI thread through the main panel host, or
