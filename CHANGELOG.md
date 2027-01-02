@@ -2,6 +2,14 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.14] - 2027-01-02
+
+### Fixed
+- 自动检查更新改为与 Lite 家族一致：启动 15 秒后首次检查，之后每 6 小时检查一次（此前未设置 `CheckInterval`，只在启动后检查一次）。
+
+### Notes
+- 已通过本地 `gofmt`、`go vet ./...` 与测试；CI 执行全量验证。
+
 ## [0.1.13] - 2027-01-02
 
 ### Changed
