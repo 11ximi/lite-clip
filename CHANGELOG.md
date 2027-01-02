@@ -2,6 +2,14 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.16] - 2027-01-02
+
+### Changed
+- 设置页侧栏迁移到共享 `lite-ui v0.13.0` 的 `settingsui.Sidebar`：统一 192 DIP 宽度、标题区、搜索框、分组导航与页脚样式，与 Lite 家族其它应用保持一致。
+
+### Notes
+- 已通过本地 `gofmt`、`go vet ./...` 与测试；CI 执行全量验证。
+
 ## [0.1.15] - 2027-01-02
 
 ### Changed
