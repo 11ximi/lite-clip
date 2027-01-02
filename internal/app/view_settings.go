@@ -10,7 +10,6 @@ import (
 	"github.com/11ximi/lite-ui/components"
 	"github.com/11ximi/lite-ui/icons"
 	"github.com/11ximi/lite-ui/languageui"
-	"github.com/11ximi/lite-ui/motion"
 	"github.com/11ximi/lite-ui/settingsui"
 	"github.com/11ximi/lite-ui/startupui"
 	"github.com/11ximi/lite-ui/tokens"
@@ -210,101 +209,65 @@ func (a *App) viewSettingsDragBar() {
 }
 
 func (a *App) viewSettingsSidebar(d tokens.Tokens) {
-	ui.Column().Key("settings-sidebar").Style(
-		s.Width(196), s.NoShrink(true), s.Height(s.Fill),
-		s.Padding(0, 10, 12, 10), s.Gap(4),
-		s.Background(tokens.ModalSidebarBg(d)),
-		s.BorderWidth(0, 1, 0, 0), s.BorderColor(d.Line1),
-	).Children(func() {
-		a.viewSettingsTitleBar(d)
-		ui.SearchField(a.SettingsQuery).Key("settings-search").
-			Label(i18n.T("Search settings")).
-			Placeholder(i18n.T("Search settings…")).
-			Style(s.Width(s.Fill), s.NoShrink(true), s.FontSize(tokens.Scaled(tokens.MetaSize)))
-
-		group := func(title string, tabs []struct{ id, icon, label string }) {
-			ui.Text(title).Style(
-				s.FontSize(11), s.FontWeight(600), s.TextColor(d.Text3),
-				s.Padding(10, 10, 3, 10), s.SingleLine(true),
-			)
-			for _, tab := range tabs {
-				tb := tab
-				active := func() bool {
-					return a.SettingsTab.Get() == tb.id && strings.TrimSpace(a.SettingsQuery.Get()) == ""
-				}
-				// Left-aligned nav items (Justify Start) with clear Accent selected state vs subtle neutral hover.
-				btn := ui.ButtonBase().Key("settings-tab-"+tb.id).Label(tb.label).AccessSelected(active).Style(
-					s.Width(s.Fill), s.Height(32), s.Padding(0, 10), s.Gap(9),
-					s.Radius(tokens.ControlRadius), s.Align(s.Center), s.Justify(s.Start),
-					s.Background(func() s.Color {
-						if active() {
-							return d.AccentSoft
-						}
-						return s.Transparent
-					}),
-					s.TextColor(func() s.Color {
-						if active() {
-							return d.Accent
-						}
-						return d.Text2
-					}),
-					s.Hover(s.Background(d.HoverSidebar), s.TextColor(d.Text)),
-					motion.HoverOutTransition(),
-				).OnClick(func() {
+	types := []struct{ id, icon, label string }{
+		{"input", "clipboard", i18n.T("Summon & paste")},
+		{"privacy", "shield", i18n.T("History & privacy")},
+		{"general", "sliders", i18n.T("General")},
+		{"appearance", "palette", i18n.T("Appearance")},
+		{"updates", "download", i18n.T("About & updates")},
+	}
+	items := func(list []struct{ id, icon, label string }) []settingsui.NavItem {
+		out := make([]settingsui.NavItem, 0, len(list))
+		for _, tb := range list {
+			it := tb
+			out = append(out, settingsui.NavItem{
+				ID:    it.id,
+				Label: it.label,
+				Icon:  it.icon,
+				Selected: func() bool {
+					return a.SettingsTab.Get() == it.id && strings.TrimSpace(a.SettingsQuery.Get()) == ""
+				},
+				OnClick: func() {
 					a.SettingsQuery.Set("")
 					a.SettingsFocus.Set("")
-					a.SettingsTab.Set(tb.id)
-				})
-				btn.Children(func() {
-					if svg := icons.Get(tb.icon); svg != nil {
-						ui.Icon(svg).Style(s.FontSize(tokens.IconSm), s.NoShrink(true))
-					}
-					ui.Text(tb.label).Style(
-						s.FontSize(tokens.Scaled(tokens.BodySize)), s.SingleLine(true),
-						s.FontWeight(func() s.Weight {
-							if active() {
-								return 600
-							}
-							return 500
-						}),
-					)
-				})
-			}
+					a.SettingsTab.Set(it.id)
+				},
+			})
 		}
-		group(i18n.T("Usage"), []struct{ id, icon, label string }{
-			{"input", "clipboard", i18n.T("Summon & paste")},
-			{"privacy", "shield", i18n.T("History & privacy")},
-		})
-		group(i18n.T("App settings"), []struct{ id, icon, label string }{
-			{"general", "sliders", i18n.T("General")},
-			{"appearance", "palette", i18n.T("Appearance")},
-			{"updates", "download", i18n.T("About & updates")},
-		})
-
-		ui.Spacer()
-
-		// Subtle bottom version & local data shortcut.
-		ui.Column().Style(s.Width(s.Fill), s.Padding(8, 8, 2, 8), s.Gap(6)).Children(func() {
-			if a.OpenDataDir != nil {
-				btn := ui.ButtonBase().Key("settings-open-datadir").Label(i18n.T("Open folder")).Style(
-					s.Width(s.Fill), s.Height(28), s.Padding(0, 8), s.Gap(6),
-					s.Radius(tokens.ControlRadius), s.Align(s.Center), s.Justify(s.Start),
-					s.Background(s.Transparent), s.TextColor(d.Text3),
-					s.Hover(s.Background(d.HoverSidebar), s.TextColor(d.Text)),
-					motion.HoverOutTransition(),
-				).OnClick(func() { a.OpenDataDir() })
-				btn.Children(func() {
-					if svg := icons.Get("folder"); svg != nil {
-						ui.Icon(svg).Style(s.FontSize(tokens.IconXs), s.NoShrink(true))
-					}
-					ui.Text(i18n.T("Data folder")).Style(s.FontSize(11.5), s.SingleLine(true))
-				})
-			}
-			ui.Text("Lite Clip v"+Version).Style(
-				s.Font(tokens.DefaultMonoFont), s.FontSize(10.5), s.TextColor(d.Text4),
-				s.Padding(0, 8), s.SingleLine(true),
-			)
-		})
+		return out
+	}
+	settingsui.Sidebar(settingsui.SidebarConfig{
+		Tokens:            d,
+		Header:            func() { a.viewSettingsTitleBar(d) },
+		Query:             a.SettingsQuery,
+		SearchLabel:       i18n.T("Search settings"),
+		SearchPlaceholder: i18n.T("Search settings…"),
+		Groups: []settingsui.NavGroup{
+			{Title: i18n.T("Usage"), Items: items(types[:2])},
+			{Title: i18n.T("App settings"), Items: items(types[2:])},
+		},
+		Footer: func() {
+			ui.Column().Style(s.Width(s.Fill), s.Padding(8, 8, 2, 8), s.Gap(6)).Children(func() {
+				if a.OpenDataDir != nil {
+					btn := ui.ButtonBase().Key("settings-open-datadir").Label(i18n.T("Open folder")).Style(
+						s.Width(s.Fill), s.Height(28), s.Padding(0, 8), s.Gap(6),
+						s.Radius(tokens.ControlRadius), s.Align(s.Center), s.Justify(s.Start),
+						s.Background(s.Transparent), s.TextColor(d.Text3),
+						s.Hover(s.Background(d.HoverSidebar), s.TextColor(d.Text)),
+					).OnClick(func() { a.OpenDataDir() })
+					btn.Children(func() {
+						if svg := icons.Get("folder"); svg != nil {
+							ui.Icon(svg).Style(s.FontSize(tokens.IconXs), s.NoShrink(true))
+						}
+						ui.Text(i18n.T("Data folder")).Style(s.FontSize(11.5), s.SingleLine(true))
+					})
+				}
+				ui.Text("Lite Clip v"+Version).Style(
+					s.Font(tokens.DefaultMonoFont), s.FontSize(10.5), s.TextColor(d.Text4),
+					s.Padding(0, 8), s.SingleLine(true),
+				)
+			})
+		},
 	})
 }
 
