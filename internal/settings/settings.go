@@ -95,7 +95,7 @@ func Default() Settings {
 		IgnoreSelectionNoise: true,
 		IgnoredApps:          append([]string(nil), DefaultIgnoredApps...),
 		AutoCheckUpdates:     true,
-		AutoInstallUpdates:   false,
+		AutoInstallUpdates:   true,
 	}
 }
 
