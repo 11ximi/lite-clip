@@ -6,7 +6,7 @@ tool github.com/egoist/mygo/cmd/mygo
 
 require (
 	github.com/11ximi/lite-kit v0.6.1
-	github.com/11ximi/lite-ui v0.11.1
+	github.com/11ximi/lite-ui v0.11.2
 	github.com/egoist/mygo v1.0.0-beta.15
 	golang.org/x/image v0.46.0
 	golang.org/x/sys v0.50.0
