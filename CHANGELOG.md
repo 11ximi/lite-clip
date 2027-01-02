@@ -2,6 +2,16 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.13] - 2027-01-02
+
+### Changed
+- 设置页按 Lite 家族结构分组：使用体验（唤出与粘贴、历史与隐私）+ 应用设置（常规、外观、关于与更新），原「常规」拆分为「唤出与粘贴」与「常规（语言与启动）」。
+- 新增跨页设置搜索（`lite-ui v0.12.0` 的 `settingsui`）：支持快捷键、中文别名与多关键词搜索，结果展示所属页面路径，点击直接跳转并提示定位目标；支持清空搜索与 Esc 关闭。
+- 同步 `THIRD_PARTY_NOTICES.txt` 中的 `lite-ui` 版本到 `v0.12.0`。
+
+### Notes
+- 已通过本地 `gofmt`、`go vet ./...`、`go tool mygo vet .`、`CGO_ENABLED=0 go test -count=1 ./...` 与 CI。
+
 ## [0.1.12] - 2027-01-02
 
 ### Fixed
