@@ -2,6 +2,14 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.15] - 2027-01-02
+
+### Changed
+- 自动安装更新默认开启，与 Lite 家族其它应用保持一致；已有配置中显式保存的关闭状态保持不变。
+
+### Notes
+- 已通过本地 `gofmt`、`go vet ./...` 与测试；CI 执行全量验证。
+
 ## [0.1.14] - 2027-01-02
 
 ### Fixed
