@@ -20,6 +20,8 @@ var zhCN = map[string]string{
 	"Resume recording":                      "恢复记录",
 	"Recording paused":                      "已暂停记录",
 	"Open":                                  "打开",
+	"Show window":                           "显示窗口",
+	"Settings…":                             "设置…",
 	"Show Lite Clip":                        "打开 Lite Clip",
 	"Clear unpinned history":                "清空未固定记录",
 	"Quit":                                  "退出",
