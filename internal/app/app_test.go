@@ -270,8 +270,8 @@ func TestStandaloneSettingsWindowAndZeroRebuildOpacity(t *testing.T) {
 	}
 
 	// Switch to Privacy tab, apply IgnoredApps, and verify SettingsToast displays inside Settings window.
-	if err := tt.Click("Privacy"); err != nil {
-		t.Fatalf("click Privacy tab failed: %v", err)
+	if err := tt.Click("History & privacy"); err != nil {
+		t.Fatalf("click History & privacy tab failed: %v", err)
 	}
 	tt.Frame()
 	a.IgnoredDraft.Set("1Password.exe\nKeePassXC.exe\nCustomVault.exe")
@@ -284,12 +284,26 @@ func TestStandaloneSettingsWindowAndZeroRebuildOpacity(t *testing.T) {
 	}
 
 	// Switch to Updates tab.
-	if err := tt.Click("Updates"); err != nil {
-		t.Fatalf("click Updates tab failed: %v", err)
+	if err := tt.Click("About & updates"); err != nil {
+		t.Fatalf("click About & updates tab failed: %v", err)
 	}
 	tt.Frame()
 	if !tt.HasText("About & local data") {
 		t.Fatalf("expected About & local data section in Updates tab")
+	}
+
+	// Cross-page search: find a setting on another page and jump there.
+	a.SettingsQuery.Set("自动粘贴")
+	tt.Frame()
+	if !tt.HasText("Search Results") || !tt.HasText("Auto-paste") {
+		t.Fatalf("settings search results missing, texts=%v", tt.Texts())
+	}
+	if err := tt.Click("Auto-paste"); err != nil {
+		t.Fatalf("click search result: %v", err)
+	}
+	tt.Frame()
+	if a.SettingsTab.Peek() != "input" || a.SettingsQuery.Peek() != "" {
+		t.Fatalf("search result did not jump to input: tab=%q query=%q", a.SettingsTab.Peek(), a.SettingsQuery.Peek())
 	}
 
 	if v := tt.Untracked(); len(v) > 0 {

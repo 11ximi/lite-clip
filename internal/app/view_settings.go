@@ -11,6 +11,7 @@ import (
 	"github.com/11ximi/lite-ui/icons"
 	"github.com/11ximi/lite-ui/languageui"
 	"github.com/11ximi/lite-ui/motion"
+	"github.com/11ximi/lite-ui/settingsui"
 	"github.com/11ximi/lite-ui/startupui"
 	"github.com/11ximi/lite-ui/tokens"
 	"github.com/11ximi/lite-ui/updateui"
@@ -31,6 +32,14 @@ func (a *App) SettingsView() {
 	ui.Shortcut(0, ui.KeyEscape, func() {
 		if a.SettingsConfirmClear.Peek() {
 			a.SettingsConfirmClear.Set(false)
+			return
+		}
+		if strings.TrimSpace(a.SettingsQuery.Peek()) != "" {
+			a.SettingsQuery.Set("")
+			return
+		}
+		if a.SettingsFocus.Peek() != "" {
+			a.SettingsFocus.Set("")
 			return
 		}
 		a.CloseSettings()
@@ -93,16 +102,40 @@ func (a *App) SettingsView() {
 					s.Grow(1), s.Width(s.Fill), s.MinHeight(0), s.Overflow(s.Scroll),
 					s.Padding(10, 24, 28, 22), s.Gap(16),
 				).Children(func() {
-					ui.DynamicOn(func() string { return a.SettingsTab.Get() }, func(tab string) {
-						switch tab {
+					ui.Show(func() bool { return a.SettingsFocus.Get() != "" }, func() {
+						a.viewSettingsFocusNotice(d)
+					}, nil)
+					type contentKey struct{ tab, query string }
+					ui.DynamicOn(func() contentKey {
+						return contentKey{tab: a.SettingsTab.Get(), query: a.SettingsQuery.Get()}
+					}, func(ck contentKey) {
+						if strings.TrimSpace(ck.query) != "" {
+							settingsui.Results(settingsui.ResultsConfig{
+								Tokens:    d,
+								Lang:      i18n.Language(),
+								Query:     ck.query,
+								Entries:   clipSettingsSearchEntries(),
+								PageTitle: clipSettingsPageTitle,
+								OnOpen: func(e settingsui.Entry) {
+									a.SettingsQuery.Set("")
+									a.SettingsFocus.Set(e.Key)
+									a.SettingsTab.Set(e.Page)
+								},
+								OnClear: func() { a.SettingsQuery.Set("") },
+							})
+							return
+						}
+						switch ck.tab {
 						case "appearance":
 							a.viewSettingsAppearance(d)
 						case "privacy":
 							a.viewSettingsPrivacy(d)
 						case "updates":
 							a.viewSettingsUpdates(d)
-						default:
+						case "general":
 							a.viewSettingsGeneral(d)
+						default:
+							a.viewSettingsInput(d)
 						}
 					})
 				})
@@ -184,53 +217,69 @@ func (a *App) viewSettingsSidebar(d tokens.Tokens) {
 		s.BorderWidth(0, 1, 0, 0), s.BorderColor(d.Line1),
 	).Children(func() {
 		a.viewSettingsTitleBar(d)
-		tabs := []struct {
-			id, icon, label string
-		}{
+		ui.SearchField(a.SettingsQuery).Key("settings-search").
+			Label(i18n.T("Search settings")).
+			Placeholder(i18n.T("Search settings…")).
+			Style(s.Width(s.Fill), s.NoShrink(true), s.FontSize(tokens.Scaled(tokens.MetaSize)))
+
+		group := func(title string, tabs []struct{ id, icon, label string }) {
+			ui.Text(title).Style(
+				s.FontSize(11), s.FontWeight(600), s.TextColor(d.Text3),
+				s.Padding(10, 10, 3, 10), s.SingleLine(true),
+			)
+			for _, tab := range tabs {
+				tb := tab
+				active := func() bool {
+					return a.SettingsTab.Get() == tb.id && strings.TrimSpace(a.SettingsQuery.Get()) == ""
+				}
+				// Left-aligned nav items (Justify Start) with clear Accent selected state vs subtle neutral hover.
+				btn := ui.ButtonBase().Key("settings-tab-"+tb.id).Label(tb.label).AccessSelected(active).Style(
+					s.Width(s.Fill), s.Height(32), s.Padding(0, 10), s.Gap(9),
+					s.Radius(tokens.ControlRadius), s.Align(s.Center), s.Justify(s.Start),
+					s.Background(func() s.Color {
+						if active() {
+							return d.AccentSoft
+						}
+						return s.Transparent
+					}),
+					s.TextColor(func() s.Color {
+						if active() {
+							return d.Accent
+						}
+						return d.Text2
+					}),
+					s.Hover(s.Background(d.HoverSidebar), s.TextColor(d.Text)),
+					motion.HoverOutTransition(),
+				).OnClick(func() {
+					a.SettingsQuery.Set("")
+					a.SettingsFocus.Set("")
+					a.SettingsTab.Set(tb.id)
+				})
+				btn.Children(func() {
+					if svg := icons.Get(tb.icon); svg != nil {
+						ui.Icon(svg).Style(s.FontSize(tokens.IconSm), s.NoShrink(true))
+					}
+					ui.Text(tb.label).Style(
+						s.FontSize(tokens.Scaled(tokens.BodySize)), s.SingleLine(true),
+						s.FontWeight(func() s.Weight {
+							if active() {
+								return 600
+							}
+							return 500
+						}),
+					)
+				})
+			}
+		}
+		group(i18n.T("Usage"), []struct{ id, icon, label string }{
+			{"input", "clipboard", i18n.T("Summon & paste")},
+			{"privacy", "shield", i18n.T("History & privacy")},
+		})
+		group(i18n.T("App settings"), []struct{ id, icon, label string }{
 			{"general", "sliders", i18n.T("General")},
 			{"appearance", "palette", i18n.T("Appearance")},
-			{"privacy", "shield", i18n.T("Privacy")},
-			{"updates", "download", i18n.T("Updates")},
-		}
-		for _, tab := range tabs {
-			tb := tab
-			active := func() bool { return a.SettingsTab.Get() == tb.id }
-			// Left-aligned nav items (Justify Start) with clear Accent selected state vs subtle neutral hover.
-			btn := ui.ButtonBase().Key("settings-tab-"+tb.id).Label(tb.label).AccessSelected(active).Style(
-				s.Width(s.Fill), s.Height(34), s.Padding(0, 10), s.Gap(9),
-				s.Radius(tokens.ControlRadius), s.Align(s.Center), s.Justify(s.Start),
-				s.Background(func() s.Color {
-					if active() {
-						return d.AccentSoft
-					}
-					return s.Transparent
-				}),
-				s.TextColor(func() s.Color {
-					if active() {
-						return d.Accent
-					}
-					return d.Text2
-				}),
-				s.Hover(s.Background(d.HoverSidebar), s.TextColor(d.Text)),
-				motion.HoverOutTransition(),
-			).OnClick(func() {
-				a.SettingsTab.Set(tb.id)
-			})
-			btn.Children(func() {
-				if svg := icons.Get(tb.icon); svg != nil {
-					ui.Icon(svg).Style(s.FontSize(tokens.IconSm), s.NoShrink(true))
-				}
-				ui.Text(tb.label).Style(
-					s.FontSize(tokens.Scaled(tokens.BodySize)), s.SingleLine(true),
-					s.FontWeight(func() s.Weight {
-						if active() {
-							return 600
-						}
-						return 500
-					}),
-				)
-			})
-		}
+			{"updates", "download", i18n.T("About & updates")},
+		})
 
 		ui.Spacer()
 
@@ -272,8 +321,7 @@ func settingsSection(d tokens.Tokens, heading string, content func()) {
 	})
 }
 
-func (a *App) viewSettingsGeneral(d tokens.Tokens) {
-	lang := i18n.Language()
+func (a *App) viewSettingsInput(d tokens.Tokens) {
 
 	// Section 1: Summon & window placement.
 	settingsSection(d, i18n.T("Summon & window"), func() {
@@ -429,7 +477,10 @@ func (a *App) viewSettingsGeneral(d tokens.Tokens) {
 		})
 	})
 
-	// Section 3: Language & startup.
+}
+
+func (a *App) viewSettingsGeneral(d tokens.Tokens) {
+	lang := i18n.Language()
 	settingsSection(d, i18n.T("Language & startup"), func() {
 		languageui.Row(languageui.Config{
 			Tokens:        d,
