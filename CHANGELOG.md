@@ -2,6 +2,16 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.11] - 2027-01-02
+
+### Changed
+- 托盘面板接入 `lite-ui v0.11.1` 的统一 Lite 家族骨架（`trayui.FamilyPanel`）：显示窗口（带全局快捷键提示）→ 暂停/恢复录制 → 设置… → 退出。
+- 无图标行保留图标列，所有标签左缘对齐；快捷键提示位于行按钮内，悬停与点击覆盖整行。
+- 移除托盘中的「清空未固定」危险操作；清空入口仍保留在主面板与设置窗口。
+
+### Notes
+- 已通过本地 `gofmt`、`go vet ./...`、`CGO_ENABLED=0 go test -count=1 ./...` 与 CI；Windows 真机托盘观感待升级确认。
+
 ## [0.1.10] - 2026-12-31
 
 ### Changed
