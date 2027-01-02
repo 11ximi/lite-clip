@@ -75,6 +75,8 @@ type App struct {
 	ConfirmClearOpen     *ui.Signal[bool]
 	SettingsConfirmClear *ui.Signal[bool]
 	SettingsTab          *ui.Signal[string]
+	SettingsQuery        *ui.Signal[string]
+	SettingsFocus        *ui.Signal[string]
 
 	// Main panel toast + undo state.
 	Toast         *ui.Signal[string]
@@ -176,7 +178,9 @@ func New(clipStore *clip.Store, settingsStore *settings.Store, cfg settings.Sett
 		EditDraft:            ui.NewSignal(""),
 		ConfirmClearOpen:     ui.NewSignal(false),
 		SettingsConfirmClear: ui.NewSignal(false),
-		SettingsTab:          ui.NewSignal("general"),
+		SettingsTab:          ui.NewSignal("input"),
+		SettingsQuery:        ui.NewSignal(""),
+		SettingsFocus:        ui.NewSignal(""),
 		Toast:                ui.NewSignal(""),
 		ToastErr:             ui.NewSignal(false),
 		UndoAvailable:        ui.NewSignal(false),
