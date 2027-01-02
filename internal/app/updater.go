@@ -55,6 +55,8 @@ func NewUpdateController(a *App, provider kitupdater.Provider, version, arch str
 		Provider:         provider,
 		AutoCheck:        a.Settings.AutoCheckUpdates,
 		AutoInstall:      a.Settings.AutoInstallUpdates,
+		FirstCheckDelay:  kitupdater.DefaultFirstCheckDelay,
+		CheckInterval:    kitupdater.DefaultCheckInterval,
 		ProgressThrottle: throttle,
 		Dispatch:         a.Dispatch,
 		OnChange: func(s kitupdater.Snapshot) {
