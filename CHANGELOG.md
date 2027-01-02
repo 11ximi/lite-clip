@@ -2,6 +2,14 @@
 
 All notable changes to Lite Clip will be documented in this file.
 
+## [0.1.12] - 2027-01-02
+
+### Fixed
+- 界面与安装向导的初始语言改为从系统首选语言列表（`mygo.App.PreferredLanguages()`）解析，优先匹配中文/英文；不再使用 `mygo.App.Locale()`（它返回应用自身语言，未配置目录时为英文），修复系统为中文时首次启动仍显示英文的问题。
+
+### Notes
+- 已通过本地 `gofmt`、`go vet ./...`、`go tool mygo vet .`、`CGO_ENABLED=0 go test -count=1 ./...` 与 CI。
+
 ## [0.1.11] - 2027-01-02
 
 ### Changed
